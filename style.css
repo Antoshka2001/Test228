@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes Fly {
+    0%{
+        transform: translateY(0px);
+    }
+    100%{
+        transform: translateY(-50px);
+    }
+}
+@keyframes Shadow {
+    from{
+        transform: scaleX(1);
+    }
+    to{
+        transform: scaleX(1.2);
+    }
+}
+@keyframes Blink{
+    0%{
+        transform: scaleY(1);
+    }
+    30%{
+        transform: scaleY(0.2);
+    }
+    60%{
+        transform: scaleY(1);
+    }
+}
+main{
+    height: 100vh;
+    background-color: #7a7a7a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.pet{
+    width: 200px;
+    height: 200px;
+    background-color: #69e9ff;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+
+    animation-duration: 3s;
+    animation-name: Fly;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+
+}
+.pet-shadow{
+    width: 200px;
+    height: 120px;
+    background-color: #2b2b2b85;
+    clip-path: ellipse(50% 10% at 50% 50%);
+
+    animation-duration: 3s;
+    animation-name: Shadow;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+
+}
+.pet-eyes{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: end;
+    width: 100%;
+    height: 100px;
+}
+.eye{
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 100%;
+
+    animation-duration: 6s;
+    animation-name: Blink;
+    animation-iteration-count: infinite;
+
+}
